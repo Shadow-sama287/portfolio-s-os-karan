@@ -37,15 +37,15 @@ const PROJECTS: Project[] = [
     badge: "CREATIVE",
   },
   {
-    id: "bharat-yatra",
-    title: "Bharat Yatra",
-    tagline: "3D Educational Culture Game",
+    id: "space-a",
+    title: "Space A",
+    tagline: "DSA Spaced Repetition Engine",
     description:
-      "An immersive 3D educational game exploring India's diverse cultural heritage through interactive environments. Built with Three.js and TypeScript — currently in active development.",
-    tags: ["Three.js", "TypeScript", "React", "3D", "WebGL"],
-    github: "https://github.com/Shadow-sama287/BharatYatra",
-    badge: "IN PROGRESS",
-    wip: true,
+      "Anki-style spaced repetition platform for technical interview prep, pre-seeded with 665+ problems across Striver's SDE and A2Z DSA sheets. Implemented the SuperMemo-2 (SM-2) algorithm to dynamically compute review intervals from recall quality, alongside streak tracking, a 28-day activity heatmap, and a 7-day review forecast.",
+    tags: ["Next.js", "TypeScript", "PostgreSQL", "SM-2 Algorithm"],
+    github: "https://github.com/Shadow-sama287/space-a",
+    live: "https://space-a-two.vercel.app/",
+    badge: "DSA PREP TOOL",
   },
   {
     id: "pizza-visualizer",
@@ -66,18 +66,19 @@ const PROJECTS: Project[] = [
       "A full-featured pizza ordering web app built during my Oasis Infobyte internship. Includes a product catalog, cart system, order flow, and an admin panel — complete end-to-end.",
     tags: ["React", "Node.js", "Express", "MongoDB", "REST API"],
     github: "https://github.com/Shadow-sama287/OIB-SIP",
+    live: "https://www.linkedin.com/posts/karanchavan8097_webdevelopment-mernstack-reactjs-activity-7438972423179337729-yefo?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAFB2-9cBw7VHa38QUs3bz-uGyPLbwiwtEkM",
     badge: "INTERNSHIP",
   },
   {
-    id: "movie-browser",
-    title: "Movie Browser Web",
-    tagline: "React Movie Discovery App",
+    id: "somethingz-cli",
+    title: "Somethingz CLI",
+    tagline: "Custom Command-Line Toolkit",
     description:
-      "A modern React app for browsing, searching, and saving your favourite movies using the TMDB API. Search popular titles, explore details, and curate a personal watchlist. Deployed live.",
-    tags: ["React", "TMDB API", "JavaScript", "Tailwind CSS", "Vercel"],
-    github: "https://github.com/Shadow-sama287/movie-browser-web",
-    live: "https://movie-browser-web.vercel.app/",
-    badge: "DEPLOYED",
+      "Built a custom CLI tool from scratch using Commander.js for command parsing and routing. Features file-analysis commands (word count, line count) and a terminal-based countdown timer, designed to be incrementally extensible.",
+    tags: ["Node.js", "TypeScript", "Commander.js", "CLI"],
+    github: "https://github.com/Shadow-sama287/somethingz-cli",
+    live: "https://something-cli-docs.vercel.app/",
+    badge: "CLI TOOL",
   },
 ];
 
@@ -94,25 +95,7 @@ function ProjectCard({ project }: { project: Project }) {
     >
       {/* Top row: badge + links */}
       <div className="flex items-center justify-between mb-4">
-        {project.live ? (
-          <span
-            className="font-mono text-[10px] font-bold tracking-[0.15em] px-2 py-0.5 border flex items-center gap-1.5"
-            style={{
-              borderColor: "var(--text)",
-              color: "var(--text)",
-              background: "var(--bg)",
-            }}
-          >
-            <span
-              className="w-1.5 h-1.5 inline-block"
-              style={{
-                background: "var(--text)",
-                animation: "onlinePulse 1.5s infinite ease-in-out",
-              }}
-            />
-            ONLINE
-          </span>
-        ) : (
+        <div className="flex items-center gap-1.5 flex-wrap">
           <span
             className="font-mono text-[10px] font-bold tracking-[0.15em] px-2 py-0.5 border"
             style={{
@@ -132,7 +115,26 @@ function ProjectCard({ project }: { project: Project }) {
             )}
             {project.badge}
           </span>
-        )}
+          {project.live && (
+            <span
+              className="font-mono text-[10px] font-bold tracking-[0.15em] px-2 py-0.5 border flex items-center gap-1.5"
+              style={{
+                borderColor: "var(--text)",
+                color: "var(--text)",
+                background: "var(--bg)",
+              }}
+            >
+              <span
+                className="w-1.5 h-1.5 inline-block"
+                style={{
+                  background: "var(--text)",
+                  animation: "onlinePulse 1.5s infinite ease-in-out",
+                }}
+              />
+              ONLINE
+            </span>
+          )}
+        </div>
 
         <div className="flex items-center gap-2">
           <a

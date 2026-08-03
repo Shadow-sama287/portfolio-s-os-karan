@@ -33,7 +33,8 @@ const PROJECTS: Project[] = [
     description:
       "A series of browser-based physics simulations and creative coding experiments built with raw HTML5 Canvas — particle systems, circular motion visualizations, and procedural animations.",
     tags: ["Canvas API", "JavaScript", "Physics", "Simulation", "Animation"],
-    github: "https://github.com/Shadow-sama287/circular-motion",
+    github: "https://github.com/Shadow-sama287/canvas-lab",
+    live: "https://canvas-lab-six.vercel.app/",
     badge: "CREATIVE",
   },
   {

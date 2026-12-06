@@ -29,7 +29,7 @@ export default function Home() {
       {!loaded && <LoadingScreen onComplete={handleLoadComplete} />}
 
       <div
-        className="transition-opacity duration-700"
+        className="min-h-screen flex flex-col pb-[58px] transition-opacity duration-700"
         style={{ opacity: showContent ? 1 : 0 }}
       >
         {/* Top scroll-progress bar */}
@@ -38,8 +38,8 @@ export default function Home() {
         {/* Bottom navbar */}
         <Navbar />
 
-        {/* All sections — pb-14 so content doesn't hide behind the bottom navbar */}
-        <main className="pb-14">
+        {/* All sections */}
+        <main className="flex-1">
           <AboutSection />
           <ExperienceSection />
           <ProjectsSection />

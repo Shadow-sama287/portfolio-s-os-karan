@@ -6,16 +6,22 @@
 
 /* ─── CSS Variables ─────────────────────────────── */
 :root {
-  --bg: #f5f5f5;
-  --bg-2: #e8e8e8;
-  --bg-3: #d4d4d4;
-  --text: #0a0a0a;
-  --text-muted: #555555;
-  --border: #bbbbbb;
-  --shadow: #cccccc;
-  --pixel-shadow: 4px 4px 0px 0px #aaaaaa;
-  --pixel-shadow-sm: 2px 2px 0px 0px #aaaaaa;
-  --scanline-opacity: 0.03;
+  --bg: #dad6e2;
+  --bg-2: #cec9d8;
+  --bg-3: #c1bacb;
+  --text: #0d0b12;
+  --text-muted: #474256;
+  --border: #9890a7;
+  --shadow: #a9a1b8;
+  --pixel-shadow: 4px 4px 0px 0px #8f879e;
+  --pixel-shadow-sm: 2px 2px 0px 0px #8f879e;
+  --scanline-opacity: 0.025;
+  /* ASCII footer tokens */
+  --ink: #121018;
+  --rule: #2e2839;
+  --vellum: #ece7f2;
+  --mist: #8e879b;
+  --moon: #c9e8ff;
 }
 
 .dark {
@@ -352,6 +358,12 @@ body {
 
 .dark .glow-card {
   animation: borderGlowDark 3s infinite ease-in-out;
+}
+
+/* ─── Full-viewport footer (clears 58px fixed bottom navbar) ── */
+.footer-viewport {
+  min-height: calc(100vh - 58px);
+  min-height: calc(100dvh - 58px);
 }
 
 

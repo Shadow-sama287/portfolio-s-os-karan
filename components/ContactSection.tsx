@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Github, Linkedin, LeetCode, Twitter, Copy, Check, Download } from "@/components/icons";
+import ShadowTransition from "@/components/ShadowTransition";
 
 const EMAIL = "karan287.dev@gmail.com";
 
@@ -56,10 +57,10 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="py-24 px-6"
+      className="relative overflow-hidden pt-24 pb-36 px-6"
       style={{ background: "var(--bg)" }}
     >
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-6xl mx-auto relative z-10">
         {/* Section header */}
         <div className="mb-16">
           <p className="section-label mb-2">04 // CONTACT</p>
@@ -229,6 +230,9 @@ export default function ContactSection() {
 
         </div>
       </div>
+
+      {/* Atmospheric Bayer-dithered shadow transition into the dark footer */}
+      <ShadowTransition />
     </section>
   );
 }

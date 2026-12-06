@@ -171,7 +171,7 @@ export default function AboutSection() {
               }}
             >
               <Image
-                src="/karan-photo.png"
+                src="/karan-photo.JPG"
                 alt="Karan — Full-Stack Developer"
                 fill
                 className="object-cover"

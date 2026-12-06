@@ -1,25 +1,19 @@
 "use client";
 
+import { AsciiFooter } from "./AsciiFooter";
+
 export default function Footer() {
   return (
-    <footer
-      className="py-8 px-6 border-t-2"
-      style={{ borderColor: "var(--border)", background: "var(--bg-2)" }}
-    >
-      <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-        <span
-          className="font-mono text-xs"
-          style={{ color: "var(--text-muted)" }}
-        >
-          © 2026 KARAN. BUILT WITH NEXT.JS + TAILWIND.
-        </span>
-        <span
-          className="font-mono text-xs"
-          style={{ color: "var(--text-muted)" }}
-        >
-          DESIGNED & CODED BY <span style={{ color: "var(--text)" }}>KARAN</span>
-        </span>
-      </div>
+    <footer className="footer-viewport relative flex w-full flex-col justify-between bg-[var(--ink)]">
+      {/* Expandable space for upcoming footer content */}
+      <div className="mx-auto w-full max-w-6xl flex-1 px-6 py-10 sm:py-14" />
+
+      {/* ASCII art anchored at the bottom of the footer */}
+      <AsciiFooter
+        as="div"
+        text="made in shadows"
+        className="relative h-[240px] w-full shrink-0 overflow-hidden bg-[var(--ink)] select-none min-[600px]:h-[260px]"
+      />
     </footer>
   );
 }

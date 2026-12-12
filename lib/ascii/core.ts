@@ -60,14 +60,14 @@ export const DEFAULT_ASCII_FOOTER_OPTIONS = {
     fallbackRowHeight: 7,
   },
   desktopFont: {
-    fontSize: 10,
-    rowHeight: 11,
-    fallbackFontSize: 9,
-    fallbackRowHeight: 10,
+    fontSize: 8,
+    rowHeight: 9,
+    fallbackFontSize: 7,
+    fallbackRowHeight: 8,
   },
   sloganWidthRatio: {
     phone: 0.84,
-    desktop: 0.6,
+    desktop: 0.78,
   },
   sweepIntervalSec: 7,
 } as const;
@@ -345,25 +345,79 @@ export function createAsciiFooter(
     const maxAllowedCols = Math.max(4, cols - 8);
     const targetCols = Math.min(maxAllowedCols, cols * targetFraction);
 
-    const maskWeight = lines.length === 2 ? 600 : 700;
+    const isSingleLine = lines.length === 1;
+    const maskWeight = 600;
+    const trackingRatio = isSingleLine ? 0.08 : 0;
+
+    function measureLineWidth(
+      context: CanvasRenderingContext2D,
+      line: string,
+      tracking: number
+    ): number {
+      if (tracking <= 0 || line.length <= 1) {
+        return context.measureText(line).width;
+      }
+      let total = 0;
+      for (let i = 0; i < line.length; i++) {
+        total += context.measureText(line[i]).width;
+        if (i < line.length - 1) {
+          total += tracking;
+        }
+      }
+      return total;
+    }
+
+    function drawTrackedLine(
+      context: CanvasRenderingContext2D,
+      line: string,
+      y: number,
+      tracking: number,
+      withStroke: boolean
+    ) {
+      if (tracking <= 0 || line.length <= 1) {
+        if (withStroke) context.strokeText(line, 0, y);
+        context.fillText(line, 0, y);
+        return;
+      }
+      const totalWidth = measureLineWidth(context, line, tracking);
+      let cursorX = -totalWidth * 0.5;
+      const prevAlign = context.textAlign;
+      context.textAlign = 'left';
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (withStroke) context.strokeText(ch, cursorX, y);
+        context.fillText(ch, cursorX, y);
+        cursorX += context.measureText(ch).width + tracking;
+      }
+      context.textAlign = prevAlign;
+    }
+
     const probePx = 40;
+    const probeTracking = probePx * trackingRatio;
     offCtx.font = `${maskWeight} ${probePx}px ${fontFamily}`;
     let maxProbeW = 1;
     for (let i = 0; i < lines.length; i++) {
-      const w = offCtx.measureText(lines[i]).width;
+      const w = measureLineWidth(offCtx, lines[i], probeTracking);
       if (w > maxProbeW) maxProbeW = w;
     }
 
-    const sloganFontPx = Math.max(6, probePx * (targetCols / maxProbeW));
+    const baseAspectScaleY = cellW / rowH;
+    let sloganFontPx = Math.max(6, probePx * (targetCols / maxProbeW));
+    if (isSingleLine) {
+      // Prevent vertical clipping on ultrawide viewports while preserving full-height clarity
+      const maxVerticalPx = (rows * 0.68) / Math.max(0.01, baseAspectScaleY);
+      sloganFontPx = Math.min(sloganFontPx, maxVerticalPx);
+    }
+
+    const trackingPx = sloganFontPx * trackingRatio;
     offCtx.font = `${maskWeight} ${sloganFontPx}px ${fontFamily}`;
     offCtx.textAlign = 'center';
     offCtx.textBaseline = 'middle';
     offCtx.fillStyle = '#ffffff';
     offCtx.strokeStyle = '#ffffff';
     offCtx.lineJoin = 'round';
-    offCtx.lineWidth = lines.length === 2 ? 0.35 : 0.45;
+    offCtx.lineWidth = isSingleLine ? 0 : 0.35;
 
-    const baseAspectScaleY = cellW / rowH;
     const xMetrics = offCtx.measureText('x');
     const rawXHeight =
       typeof xMetrics.actualBoundingBoxAscent === 'number' &&
@@ -371,7 +425,7 @@ export function createAsciiFooter(
         ? xMetrics.actualBoundingBoxAscent
         : sloganFontPx * 0.54;
     const naturalXHeightRows = rawXHeight * baseAspectScaleY;
-    const maxCondenseRatio = lines.length === 2 ? 1.3 : 1.45;
+    const maxCondenseRatio = isSingleLine ? 1.25 : 1.3;
     const aspectScaleY =
       naturalXHeightRows < MIN_X_HEIGHT_ROWS
         ? Math.min(
@@ -385,16 +439,13 @@ export function createAsciiFooter(
     offCtx.translate(cols / 2, rows / 2);
     offCtx.scale(1, aspectScaleY);
 
-    if (lines.length === 1) {
-      offCtx.strokeText(lines[0], 0, 0);
-      offCtx.fillText(lines[0], 0, 0);
+    if (isSingleLine) {
+      drawTrackedLine(offCtx, lines[0], 0, trackingPx, false);
     } else {
       const maxHalfSpan = ((rows - 3) / Math.max(0.01, aspectScaleY)) * 0.28;
       const halfGap = Math.min(sloganFontPx * 0.62, maxHalfSpan);
-      offCtx.strokeText(lines[0], 0, -halfGap);
-      offCtx.fillText(lines[0], 0, -halfGap);
-      offCtx.strokeText(lines[1], 0, halfGap);
-      offCtx.fillText(lines[1], 0, halfGap);
+      drawTrackedLine(offCtx, lines[0], -halfGap, 0, true);
+      drawTrackedLine(offCtx, lines[1], halfGap, 0, true);
     }
     offCtx.restore();
 
